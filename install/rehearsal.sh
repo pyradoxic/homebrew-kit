@@ -4,7 +4,7 @@ set -eu
 TOOL="rehearsal"
 VERSION="0.1.0"
 WHEEL_NAME="rehearsal-${VERSION}-py3-none-any.whl"
-WHEEL_URL="${REHEARSAL_WHEEL_URL:-https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-v${VERSION}/${WHEEL_NAME}}"
+WHEEL_URL="${REHEARSAL_WHEEL_URL:-https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-${VERSION}/${WHEEL_NAME}}"
 WHEEL_SHA256="bb4fc17c33c30cc832f4cbe9621e2bc66cab80aa57aeacf7265e7958e90e2236"
 
 if ! command -v curl >/dev/null 2>&1; then
