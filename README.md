@@ -47,6 +47,6 @@ sh scripts/release.sh rehearsal 0.1.0 ../rehearsal/dist/rehearsal-0.1.0-py3-none
 
 # 3. Push formula/installer and upload the release asset
 git add Formula/rehearsal.rb install/rehearsal.sh && git commit -m "Release rehearsal v0.1.0" && git push
-gh release create rehearsal-v0.1.0 ../rehearsal/dist/rehearsal-0.1.0-py3-none-any.whl \
+gh release create rehearsal-0.1.0 ../rehearsal/dist/rehearsal-0.1.0-py3-none-any.whl \
   --repo pyradoxic/homebrew-kit --title "rehearsal v0.1.0" --notes "Initial release"
 ```

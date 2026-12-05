@@ -33,7 +33,7 @@ else
     exit 1
 fi
 
-TAG="${TOOL}-v${VERSION}"
+TAG="${TOOL}-${VERSION}"
 WHEEL_NAME="$(basename "$WHEEL_PATH")"
 
 /usr/bin/python3 - "$FORMULA" "$INSTALLER" "$TOOL" "$VERSION" "$SHA256" "$WHEEL_NAME" <<'PY'
@@ -46,7 +46,7 @@ formula_path, installer_path, tool, version, sha256, wheel_name = sys.argv[1:7]
 formula = Path(formula_path).read_text(encoding="utf-8")
 formula = re.sub(
     r'url "https://github\.com/pyradoxic/homebrew-kit/releases/download/[^"]+"',
-    f'url "https://github.com/pyradoxic/homebrew-kit/releases/download/{tool}-v{version}/{wheel_name}"',
+    f'url "https://github.com/pyradoxic/homebrew-kit/releases/download/{tool}-{version}/{wheel_name}"',
     formula,
 )
 formula = re.sub(r'version "[^"]+"', f'version "{version}"', formula, count=1)

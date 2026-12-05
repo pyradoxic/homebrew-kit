@@ -1,7 +1,7 @@
 class Rehearsal < Formula
   desc "Open-source platform for running fleets of real AI agent harnesses"
   homepage "https://github.com/pyradoxic/homebrew-kit"
-  url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-v0.1.0/rehearsal-0.1.0-py3-none-any.whl",
+  url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-0.1.0/rehearsal-0.1.0-py3-none-any.whl",
       using: :nounzip
   version "0.1.0"
   sha256 "bb4fc17c33c30cc832f4cbe9621e2bc66cab80aa57aeacf7265e7958e90e2236"
