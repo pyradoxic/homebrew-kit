@@ -31,6 +31,11 @@ class Rehearsal < Formula
     bin.install_symlink libexec/"bin/rehearsal"
   end
 
+  # Bottles ship without Python bytecode, so compile it once at install instead of on the first run.
+  def post_install
+    system libexec/"bin/python", "-m", "compileall", "-q", "-j", "0", libexec/"lib"
+  end
+
   test do
     assert_match "Rehearsal", shell_output("#{bin}/rehearsal --help")
   end
