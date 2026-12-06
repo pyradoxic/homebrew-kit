@@ -31,22 +31,58 @@ rehearsal
 ## Security & Isolation
 
 - **SHA-256 Verified Releases:** Every Homebrew formula and `curl` installer pins and verifies the exact SHA-256 digest of its release artifact before installation.
+- **Prebuilt Bottles:** Every automated release ships Homebrew bottles, so `brew install` needs no compiler or Command Line Tools.
 - **Isolated Runtime Environments:** Python tools install into isolated `uv` tool environments rather than mutating system Python packages.
-- **Modular Layout:** Each tool is isolated under `Formula/<tool>.rb` and `install/<tool>.sh`, updated via `scripts/release.sh`.
+- **Modular Layout:** Each tool is isolated under `Formula/<tool>.rb` and `install/<tool>.sh`, pinned by `scripts/release.sh`.
 
 ---
 
-## Maintainer Release Workflow
+## Releasing
+
+Releases are automated. Rehearsal publishes itself when a change that bumps `version` in its `pyproject.toml` is
+merged to `main` of `pyradoxic/rehearsal`; its `release` workflow ([`.github/workflows/release.yml`](https://github.com/pyradoxic/rehearsal/blob/main/.github/workflows/release.yml)) then:
+
+| Step | What happens here |
+| :--- | :--- |
+| 1. Pin | Runs `scripts/release.sh` to set the wheel's URL, version and SHA-256 and drop the old bottle |
+| 2. Bottle | Builds a bottle on Apple Silicon, Intel macOS and Linux; `brew bottle --merge --write` adds the `bottle do` block (one `all` bottle when every platform built the same bytes) |
+| 3. Upload | Uploads the wheel and bottles to the GitHub release `<tool>-<version>` |
+| 4. Prove | Installs with the curl line and with `brew install --force-bottle` before anything is pushed |
+| 5. Push | Commits `Formula/<tool>.rb` and `install/<tool>.sh` to `main` |
+| 6. Verify | Installs the pushed formula on Apple Silicon and Intel macOS from its bottle, then tags the Rehearsal commit `v<version>` |
+
+A merge that keeps the version publishes nothing. A Rehearsal PR that changes the workflow, and a run by hand
+(**Actions → release → Run workflow**), do steps 1, 2 and the merge without uploading or pushing.
+
+> **Why bottles matter:** without a bottle, `brew install` builds the formula on the user's Mac, which needs Apple's
+> Command Line Tools. With a bottle it just unpacks a prebuilt package.
+
+### `scripts/release.sh` contract
+
+The tool repositories' automation calls it as `sh scripts/release.sh <tool> <version> <path-to-wheel>`.
+
+| File | Lines it sets |
+| :--- | :--- |
+| `Formula/<tool>.rb` | `url`, `version`, the source `sha256`; removes any `bottle do … end` block |
+| `install/<tool>.sh` | `VERSION`, `WHEEL_SHA256` |
+
+Each of those lines must appear exactly once. If one is missing or repeated, or the wheel's name does not match the
+tool and version, the script exits 1 and changes nothing. Keep these lines in this shape when editing a formula or
+installer.
+
+### By hand (fallback)
 
 ```bash
-# 1. Build wheel in the tool repo (e.g. rehearsal)
+# 1. In the tool repo: build the wheel
 make dist
 
-# 2. Pin version & SHA-256 across Formula/ and install/
-sh scripts/release.sh rehearsal 0.1.0 ../rehearsal/dist/rehearsal-0.1.0-py3-none-any.whl
+# 2. Here: pin it
+sh scripts/release.sh rehearsal <version> ../rehearsal/dist/rehearsal-<version>-py3-none-any.whl
 
-# 3. Push formula/installer and upload the release asset
-git add Formula/rehearsal.rb install/rehearsal.sh && git commit -m "Release rehearsal v0.1.0" && git push
-gh release create rehearsal-0.1.0 ../rehearsal/dist/rehearsal-0.1.0-py3-none-any.whl \
-  --repo pyradoxic/homebrew-kit --title "rehearsal v0.1.0" --notes "Initial release"
+# 3. Upload the wheel, then push the pin
+gh release create rehearsal-<version> ../rehearsal/dist/rehearsal-<version>-py3-none-any.whl \
+  --repo pyradoxic/homebrew-kit --title "rehearsal v<version>" --notes "Release rehearsal v<version>"
+git add Formula/rehearsal.rb install/rehearsal.sh && git commit -m "Release rehearsal v<version>" && git push
 ```
+
+A hand release has no bottle, so Homebrew users then need the Command Line Tools; prefer the automated release.
