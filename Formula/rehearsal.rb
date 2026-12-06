@@ -18,6 +18,10 @@ class Rehearsal < Formula
   depends_on "uv" => :build
   depends_on "python@3.13"
 
+  # Prebuilt wheels such as tiktoken ship @rpath install names without header padding, so Homebrew cannot rewrite
+  # them to absolute paths; keep @rpath names, which the extension modules resolve relative to themselves.
+  preserve_rpath
+
   # Installs Rehearsal and its dependencies once, into a private virtualenv, so `rehearsal` starts without
   # resolving packages on each run. The bottle carries the finished virtualenv.
   def install
