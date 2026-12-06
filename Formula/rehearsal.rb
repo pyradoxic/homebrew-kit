@@ -1,4 +1,6 @@
 class Rehearsal < Formula
+  include Language::Python::Virtualenv
+
   desc "Open-source platform for running fleets of real AI agent harnesses"
   homepage "https://github.com/pyradoxic/homebrew-kit"
   url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-0.2.1/rehearsal-0.2.1-py3-none-any.whl",
@@ -13,16 +15,16 @@ class Rehearsal < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "63f0bd1319e98d4cc4e3a5c2fa46268ccab3bef0ee3049923e7381466755591a"
   end
 
-  depends_on "uv"
+  depends_on "uv" => :build
+  depends_on "python@3.13"
 
+  # Installs Rehearsal and its dependencies once, into a private virtualenv, so `rehearsal` starts without
+  # resolving packages on each run. The bottle carries the finished virtualenv.
   def install
-    wheel = "rehearsal-#{version}-py3-none-any.whl"
-    libexec.install wheel
-    (bin/"rehearsal").write <<~SH
-      #!/usr/bin/env sh
-      exec "#{Formula["uv"].opt_bin}/uv" tool run --from "#{libexec}/#{wheel}" rehearsal "$@"
-    SH
-    chmod 0755, bin/"rehearsal"
+    ENV["UV_PYTHON_DOWNLOADS"] = "never"
+    virtualenv_create(libexec, "python3.13", system_site_packages: false)
+    system "uv", "pip", "install", "--python", libexec/"bin/python", buildpath/"rehearsal-#{version}-py3-none-any.whl"
+    bin.install_symlink libexec/"bin/rehearsal"
   end
 
   test do
