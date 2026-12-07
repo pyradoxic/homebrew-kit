@@ -2,10 +2,10 @@
 set -eu
 
 TOOL="rehearsal"
-VERSION="0.5.1"
+VERSION="0.5.2"
 WHEEL_NAME="rehearsal-${VERSION}-py3-none-any.whl"
 WHEEL_URL="${REHEARSAL_WHEEL_URL:-https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-${VERSION}/${WHEEL_NAME}}"
-WHEEL_SHA256="de9c9de22b65b41866fadaf87dd1ed94731ea7981b4fb9116d06cb2f6949f1d5"
+WHEEL_SHA256="3cd836bf0ca502c2970fb282c4f87a4023a679805906bac133c5d21afa8dee75"
 
 if ! command -v curl >/dev/null 2>&1; then
     echo "Error: 'curl' is required to install ${TOOL}." >&2
