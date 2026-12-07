@@ -3,16 +3,16 @@ class Rehearsal < Formula
 
   desc "Open-source platform for running fleets of real AI agent harnesses"
   homepage "https://github.com/pyradoxic/homebrew-kit"
-  url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-0.3.2/rehearsal-0.3.2-py3-none-any.whl",
+  url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-0.4.0/rehearsal-0.4.0-py3-none-any.whl",
       using: :nounzip
-  version "0.3.2"
-  sha256 "92a4378e76247f3a9668e80e47250459a66e646b0d8def4fa38c795e6ab46323"
+  version "0.4.0"
+  sha256 "a98cec7d571d9a317a7765e096e81f97979ad5aac747fd42cac7f6c3eacb061f"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-0.3.2"
-    sha256                               arm64_sequoia: "86270aebe5022acdee4963a5fac8d025e0f1bff4326e8f5e521da23c384db3c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6349b153bb2b064e3d4075427d3db3227da51654d6dc8759ac6ef41bdfe10861"
+    root_url "https://github.com/pyradoxic/homebrew-kit/releases/download/rehearsal-0.4.0"
+    sha256                               arm64_sequoia: "2e25090c52d3111077f31bb1f4e2553bf449638c5b11aa5c32a7710bfec38273"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4bccf9e3919020d44e85fa7b7a294b2a65388f1a69630e5fec5357ad199fa4ec"
   end
 
   depends_on "uv" => :build
